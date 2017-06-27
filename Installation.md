@@ -43,6 +43,8 @@ pip install virtualenv
 
 ```
 
+## Common Issues
+
 #### No gitconfig
 If you dont have a ~/.gitconfig file, then you can bootstrap one by running:
 ```bash
