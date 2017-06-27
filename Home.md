@@ -5,6 +5,13 @@
 * [How to install with pyenv/virtualenv](Installation)
 * [How to install with conda](CondaInstallation)
 
+## Command Reference
+
+* [build](BuildCommand)
+* [test](TestCommand)
+* [feature](FeatureCommand)
+* [release](ReleaseCommand)
+* [docker-image](DockerImageCommand)
 
 ## FAQs
 
