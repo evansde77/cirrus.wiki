@@ -5,7 +5,7 @@
 
 # nosetests Mode
 
-# Usage:
+# Usage
 
 ```bash
 git cirrus test --help
@@ -23,3 +23,12 @@ optional arguments:
   --test-options OPTIONS
                         Optional args to pass to test runner
 ```
+
+# Configuration Options
+
+Each suite of tests is defined in the cirrus.conf for the package, with suites named as test-SUITE in the config file. 
+
+Parameters:
+- where - Directory containing tests to be executed 
+- mode - tox or nosetests
+- test_options - options to be passed to the test execution tool (eg -r -e py2.7 for tox, --with-coverage for nosetests etc)
