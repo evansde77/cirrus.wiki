@@ -10,6 +10,13 @@ curl -O https://raw.githubusercontent.com/evansde77/cirrus/develop/installer.sh
 bash installer.sh
 ```
 
+## Uninstalling
+
+By default, cirrus will install itself in ```~/.cirrus```.
+If you run ```git cirrus hello``` you will see where it is installed. 
+To uninstall cirrus, you can simply remove this directory and then edit your gitconfig file to remove the cirrus config section and alias. 
+
+
 ## Installing python, virtualenv and pip 
 
 The following guide uses [pyenv](https://github.com/pyenv/pyenv) to install python, virtualenv and pip and set up a standalone python environment. Note that pyenv builds python on your machine, so you may need some headers and development libraries installed to run it, there are some [docs](https://github.com/pyenv/pyenv/wiki/Common-build-problems) on common build issues.
@@ -42,6 +49,8 @@ pip install --upgrade pip setuptools
 pip install virtualenv
 
 ```
+
+
 
 ## Common Issues
 
