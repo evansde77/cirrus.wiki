@@ -36,4 +36,20 @@ The options to resolve this are either:
 Cirrus decides on which method to use for build (venv or conda) based on the python it is installed with. 
 
  
+## Test 
 
+* git cirrus test fails with missing dependency under tox 
+
+If you add a new dependency to requirements.txt and the do git cirrus build, it will be installed in the local development environment. If you use tox to run your tests, you may see the tests fail with a missing dependency on the new package. 
+This is because tox builds and caches its own local virtualenvs for running tests in each environment, so you need to tell it to recreate these. 
+
+You can pass the ```-r``` option to tox to trigger a recreate in two ways:
+
+1. On the command line to git cirrus test via --test-options
+1. Add recreate=True to the tox.ini (this will recreate each time which may make tests very slow when you have lots of dependencies) 
+
+Example Command:
+
+```bash
+git cirrus test --test-options " -r " 
+```
