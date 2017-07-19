@@ -46,7 +46,7 @@ This is because tox builds and caches its own local virtualenvs for running test
 You can pass the ```-r``` option to tox to trigger a recreate in two ways:
 
 1. On the command line to git cirrus test via --test-options
-1. Add recreate=True to the tox.ini (this will recreate each time which may make tests very slow when you have lots of dependencies) 
+1. Add ```recreate=True``` to the [tox.ini](http://tox.readthedocs.io/en/latest/config.html#confval-recreate=True|False(default)) (this will recreate each time which may make tests very slow when you have lots of dependencies) 
 
 Example Command:
 
