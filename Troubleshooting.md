@@ -53,3 +53,36 @@ Example Command:
 ```bash
 git cirrus test --test-options " -r " 
 ```
+
+## Release 
+
+### Failure to merge during release 
+
+Sometimes branches can get out of sync and this may manifest during the release process as a merge failure. This usually means that a conflict is present between the release branch, master and/or develop. 
+
+Resolving conflicts is pretty well documented, for example:
+* [github](https://help.github.com/articles/resolving-a-merge-conflict-using-the-command-line/)
+* [githowto](https://githowto.com/resolving_conflicts)
+
+The workflow for resolving a merge conflict is essentially the underlying git flow merge process that the 
+release merge command automates:
+```bash
+cd repo/
+# get latest develop, master and release branches
+git checkout develop  && git pull 
+git checkout master  && git pull 
+
+git checkout -b release/<release> origin/release/<release>
+git pull 
+
+# verify merge to master
+git checkout master 
+git merge --no-ff release/<release>   # fix any conflicts that may occur
+git push origin master
+git tag -l  # verify tag is present, may need to add if not with git tag -a <tag> -m "tag <tag>"
+
+# verify merge to develop
+git checkout develop
+git merge --no-ff release/<release>
+git push origin develop
+```
