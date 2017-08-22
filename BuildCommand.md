@@ -1,6 +1,6 @@
 # Build Command
 
-_Note_ The Build Command internals switched over between version 2.3 and 2.4 to using [BuilderPlugins]. While the command change is backwards compatible, the plugin related options will only work with release 2.4 or later. 
+_Note_ The Build Command internals switched over between version 2.3 and 2.4 to using [[Builder-Plugins]]. While the command change is backwards compatible, the plugin related options will only work with release 2.4 or later. 
 
 The build command creates a local package virtualenv, installs requirements and does a setup.py develop to create a working development environment for testing and writing code against. 
 It looks for requirements files and uses pip to install them into the local package. 
@@ -82,10 +82,18 @@ git cirrus build --extra-requirements=test-requirements.txt # create the virtual
 Examples specifying the BuilderPlugin:
 
 ```bash
-git cirrus build --clean --builder=CondaEnv --environment=conda-environment.yml --upgrade  # Build using the [CondaEnvBuilder] using a conda environment file. 
-git cirrus build --clean --builder=CondaPip  # Build using the [CondaPipBuilder]
-git cirrus build --clean --builder=Conda --extra-requirements=conda-test-requirements.txt # Build using the [CondaBuilder] with extra requirements
+git cirrus build --clean --builder=CondaEnv --environment=conda-environment.yml --upgrade  # Build using the CondaEnvBuilder using a conda environment file. 
+git cirrus build --clean --builder=CondaPip  # Build using the CondaPipBuilder
+git cirrus build --clean --builder=Conda --extra-requirements=conda-test-requirements.txt # Build using the CondaBuilder with extra requirements
 ```
+
+Different builder plugins can also extend the command line options, see the Builder specific docs for details:
+
+* [[VirtualenvPipBuilder]] - Virtualenv/Pip Builder
+* [[CondaPipBuilder]] - Conda/Pip Builder 
+* [[CondaBuilder]] - Conda and conda install Builder 
+* [[CondaEnvBuilder]] - Conda builder that uses conda environment definitions
+
 
 
 
