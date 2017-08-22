@@ -10,6 +10,16 @@ Since this can be quite heavily dependent on the machine the user is running on,
 
 ## Plugins 
 
+### Plugin Documentation
+
+* [[VirtualenvPipBuilder]] - Virtualenv/Pip Builder
+* [[CondaPipBuilder]] - Conda/Pip Builder 
+* [[CondaBuilder]] - Conda and conda install Builder 
+* [[CondaEnvBuilder]] - Conda builder that uses conda environment definitions
+
+
+
+
 ### Adding a plugin
 
 To implement a new plugin, create a module in `src/cirrus/plugins/builders` and add an import of that module to the ```__init__.py``` in that module to register it with the plugin factory. The name of the Builder class will be the name of the plugin. 
