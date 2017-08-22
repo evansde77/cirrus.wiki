@@ -13,3 +13,10 @@ Using this builder the following build options are available:
  * --extra-requirements - pass extra requirements.txt files to install 
 
 ## Config Options
+
+The following options can be set in the [build] section of the cirrus.conf for the package. 
+ * virtualenv_name - Name of the virtualenv, default venv,
+ * requirements_file - Name of the requirements file for pip, default requirements.txt
+ * extra_requirements - Additional files containing requirements, such as test-requirements.txt
+ * python - Python interpreter to use
+       
