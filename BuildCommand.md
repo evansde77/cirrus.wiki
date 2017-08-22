@@ -1,6 +1,7 @@
 # Build Command
 
 _Note_ The Build Command internals switched over between version 2.3 and 2.4 to using [[Builder-Plugins]]. While the command change is backwards compatible, the plugin related options will only work with release 2.4 or later. 
+If a Plugin is not specified, the default for your environment will be determined from how cirrus itself was installed and be either [[VirtualenvPipBuilder]] or [[CondaPipBuilder]]. 
 
 The build command creates a local package virtualenv, installs requirements and does a setup.py develop to create a working development environment for testing and writing code against. 
 It looks for requirements files and uses pip to install them into the local package. 
