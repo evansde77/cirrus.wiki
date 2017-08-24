@@ -59,3 +59,11 @@ Options available for the package init command:
 * --use-pypirc, read ~/.pypirc and generate extra-index-url entries for any repos found there
 * --register-with-pypi <PYPI URL>, Register the new package with the provided pypi url, can be a full URL or alias from .pypirc
 * --no-remote, disable pushing changes to remote, commit locally only
+
+## package container-init 
+
+The container-init command generates templates used by the [[DockerImageCommand]] to build images from the package as part of a release process
+
+## package project 
+
+The project command generates project files in the package for various IDEs and editors. 
