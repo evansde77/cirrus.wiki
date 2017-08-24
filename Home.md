@@ -8,11 +8,13 @@
 
 ## Command Reference
 
+* [package](PackageCommand)
 * [build](BuildCommand)
 * [test](TestCommand)
 * [feature](FeatureCommand)
 * [release](ReleaseCommand)
 * [docker-image](DockerImageCommand)
+* [selfupdate](SelfupdateCommand)
 
 ## FAQs
 
