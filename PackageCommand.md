@@ -1,8 +1,11 @@
 # Package Command
 
 `Release 1.6 and above`
-
 The cirrus package command provides support for setting up cirrus to work in a new package.
+
+
+## package init
+
 Assuming a starting point of a git repo with at least one commit on the master branch, you can run the git cirrus package init command 
 to add the various configuration and packaging files used by cirrus. This is intended to provide a minimal working template, so some configuration post init will be needed to take advantage of other features. 
 
@@ -53,4 +56,6 @@ Options available for the package init command:
 * --requirements, requirements file for pip defaults to requirements.txt
 * --master-branch, GitFlow master branch, defaults to master 
 * --develop-branch, GitFlow develop branch, defaults to develop
+* --use-pypirc, read ~/.pypirc and generate extra-index-url entries for any repos found there
+* --register-with-pypi <PYPI URL>, Register the new package with the provided pypi url, can be a full URL or alias from .pypirc
 * --no-remote, disable pushing changes to remote, commit locally only
