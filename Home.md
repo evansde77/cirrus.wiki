@@ -15,6 +15,9 @@
 * [release](ReleaseCommand)
 * [docker-image](DockerImageCommand)
 * [selfupdate](SelfupdateCommand)
+* [review](ReviewCommand)
+* [docs](DocsCommand)
+* [qc](QCCommand)
 
 ## FAQs
 
