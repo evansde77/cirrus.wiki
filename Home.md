@@ -8,6 +8,7 @@
 
 ## Command Reference
 
+* [hello](HelloCommand)
 * [package](PackageCommand)
 * [build](BuildCommand)
 * [test](TestCommand)
