@@ -5,6 +5,10 @@
 * See [Installation Issues](Installation#common-issues)
 * See [Conda Installation Issues](CondaInstallation#common-install-issues)
 
+## Upgrading 
+
+* See [Selfupdate Troubleshooting](SelfupdateCommand#troubleshooting)
+
 ## Build 
 
 * Build fails with virtualenv is not compatible with this system or executable 
