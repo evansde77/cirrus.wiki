@@ -27,3 +27,12 @@ virtualenv ~/.cirrus/venv
 . ~/.cirrus/venv/bin/activate 
 pip install -U cirrus-cli
 ```
+
+If you installed using conda, the recipe will be slightly different to activate the conda env, but similar in principal:
+
+```bash
+activate ~/.cirrus/venv
+pip uninstall cirrus-cli
+pip install cirrus-cli 
+
+```
