@@ -60,6 +60,15 @@ git cirrus test --test-options " -r "
 
 ## Release 
 
+### Duplicate release branches 
+If a release branch or tag already exists when you create a release, you may see conflicts or failures to create a new release. 
+
+Some troubleshooting steps:
+
+1. Make sure that your develop is up to date with the origin (check the version in cirrus.conf)
+1. Verify that a release is not currently building for that tag in your CI build system
+1. As a last resort, you can always edit cirrus.conf and manually bump the version on the develop branch, commit and push to origin. Then the next release will increment from that value.
+
 ### Failure to merge during release 
 
 Sometimes branches can get out of sync and this may manifest during the release process as a merge failure. This usually means that a conflict is present between the release branch, master and/or develop. 
