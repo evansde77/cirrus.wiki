@@ -25,3 +25,5 @@ bash update_build.sh
 bash run_tests.sh
 ```
 
+If you just want to run a single test case, edit the run_tests script and cut down the list of tests to be run. 
+Each test case has a subdir with a Dockerfile and sets up a test environment in a container for various common use cases, installs cirrus and then runs through a series of commands
