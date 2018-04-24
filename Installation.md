@@ -10,6 +10,16 @@ curl -O https://raw.githubusercontent.com/evansde77/cirrus/develop/installer.sh
 bash installer.sh
 ```
 
+### Using Conda 
+
+If your python is based on a conda distribution, there is an installer script for that:
+
+```bash
+curl -O https://raw.githubusercontent.com/evansde77/cirrus/develop/conda-installer.sh
+bash conda-installer.sh
+```
+If you have problems with the two automated installers, manual installation via pip and git config is outline below
+
 ## Uninstalling
 
 By default, cirrus will install itself in ```~/.cirrus```.
@@ -24,7 +34,7 @@ The following guide uses [pyenv](https://github.com/pyenv/pyenv) to install pyth
 ```bash 
 #!/bin/bash
 #
-# set up a minimal pyenv/virtualenv for pyenvy itself
+# set up a minimal pyenv/virtualenv for cirrus
 #
 #
 export PYENV_ROOT=/opt/pyenvy
@@ -34,19 +44,21 @@ git clone https://github.com/yyuu/pyenv.git ${PYENV_ROOT}
 export PATH=${PYENV_ROOT}/bin:${PATH}
 eval "$(pyenv init -)"
 
-pyenv install 2.7.11
-pyenv global 2.7.11
-curl -O https://bootstrap.pypa.io/get-pip.py 
-python2.7 get-pip.py
-pip install --upgrade pip setuptools
-pip install virtualenv
-
 pyenv install 3.6.2
 pyenv global 3.6.2
 curl -O https://bootstrap.pypa.io/get-pip.py 
 python3.6 get-pip.py
 pip install --upgrade pip setuptools
 pip install virtualenv
+
+# install cirrus in its own virtualenv
+mkdir ~/.cirrus
+virtualenv ~/.cirrus/venv
+ . ~/.cirrus/venv/bin/activate 
+pip install cirrus-cli 
+
+# add alias to your git config (expand the HOME variable here) 
+git config --global alias.cirrus "! $HOME/.cirrus/venv/bin/cirrus"
 
 ```
 
